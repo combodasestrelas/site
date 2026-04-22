@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Combo das Estrelas — A 1ª da América Latina em Eventos Escolares</title>
+  <meta name="description" content="Combo das Estrelas: a primeira empresa da América Latina especializada em eventos escolares. Metodologia exclusiva, Núcleo Artístico e o Projeto Ecoar. Realizamos todos os tipos de eventos com excelência e emoção.">
+
+  <!-- Open Graph -->
+  <meta property="og:title"       content="Combo das Estrelas — A 1ª da América Latina">
+  <meta property="og:description" content="Eventos escolares, produção cultural e a Mentoria Ecoar. Transformando sonhos em experiências inesquecíveis.">
+  <meta property="og:image"       content="assets/Logo-combo-horizontal.png">
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://www.combodasestrelas.com.br">
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="canonical" href="https://www.combodasestrelas.com.br">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cinzel+Decorative:wght@700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:wght@300;400;600&family=Inter:wght@300;400;500&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <style>
+    /* ────────────────────────────────────────────────────────
+       ESTILOS INLINE CRÍTICOS — aplicados imediatamente
+    ─────────────────────────────────────────────────────────── */
+
+    /* Fix logomarca: forçar transparência na imagem */
+    .header-logo img,
+    .footer-brand img,
+    img[src*="Logo-combo-horizontal"] {
+      background: transparent !important;
+      mix-blend-mode: normal;
+    }
+
+    /* Hero — bg-hero.jpg como background */
+    .hero-section {
+      background-color: #000 !important;
+    }
+
+    .hero-bg {
+      background-image: url('assets/bg-hero.jpg') !important;
+      background-size: cover;
+      background-position: center top;
+    }
+
+    /* ECOAR — gradiente simétrico: preto→roxo→preto */
+    .ecoar-section {
+      background: linear-gradient(
+        to bottom,
+        #000000 0%,
+        #080810 5%,
+        #0D0118 15%,
+        #1A0535 35%,
+        #2D0A5E 50%,
+        #1A0535 65%,
+        #0D0118 85%,
+        #080810 95%,
+        #000000 100%
+      ) !important;
+    }
+
+    /* Núcleo tem fundo alinhado com Metodologia */
+    .nucleo-section {
+      background: #050508 !important;
+    }
+
+    /* Carrossel — proporção 4:5 */
+    .carousel-slide img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      max-height: 80vh;
+    }
+
+    /* Conquista foto: sem card sobre a foto */
+    .conquista-foto {
+      border-radius: 16px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      overflow: hidden;
+      max-width: 480px;
+      margin-bottom: 1.5rem;
+    }
+
+    .conquista-foto img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .conquista-legenda {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+      color: var(--gold-primary);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    /* Seção vídeos — playlist embed (Compatibilidade máxima 16:9) */
+    .playlist-embed {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+      height: 0;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid rgba(212,175,55,0.2);
+    }
+
+    .playlist-embed iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Hero: título menor e destaque maior */
+    .hero-logo-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: rgba(232, 224, 208, 0.7);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-destaque {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-destaque-line {
+      display: block;
+      background: linear-gradient(
+        90deg,
+        #8B6914  0%,
+        #D4AF37 18%,
+        #FFD700 32%,
+        #FFFFFF 46%,
+        #FFF8E7 50%,
+        #FFD700 64%,
+        #D4AF37 78%,
+        #8B6914 100%
+      );
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gold-shimmer 4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════════════════
+       TELA DE INTRODUÇÃO (VÍDEO)
+       ════════════════════════════════════════════════════════ -->
+  <div id="intro-overlay" class="intro-overlay">
+    <video id="intro-video" class="intro-video" autoplay muted playsinline>
+      <source src="assets/intro_horiz_combo.mp4" type="video/mp4">
+    </video>
+    <button id="skip-intro" class="skip-intro-btn">Pular Introdução</button>
+  </div>
+
+  <style>
+    /* Estilos da Tela de Introdução */
+    .intro-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #000;
+      z-index: 999999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+    .intro-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .intro-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .skip-intro-btn {
+      position: absolute;
+      bottom: 30px;
+      right: 30px;
+      background: rgba(0, 0, 0, 0.5);
+      color: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.3s ease;
+    }
+    .skip-intro-btn:hover {
+      background: rgba(212, 175, 55, 0.2);
+      color: #fff;
+      border-color: rgba(212, 175, 55, 1);
+    }
+    
+    /* Prevenir rolagem enquanto a intro roda */
+    body.intro-active {
+      overflow: hidden !important;
+    }
+  </style>
+
+  <!-- ════════════════════════════════════════════════════════
+       HEADER FIXO
+       ════════════════════════════════════════════════════════ -->
+  <header class="site-header" id="header" role="banner">
+    <div class="container flex-between">
+
+      <a href="#home" class="header-logo" aria-label="Combo das Estrelas — Início">
+        <img src="assets/Logo-combo-horizontal.png"
+             alt="Combo das Estrelas"
+             width="180" height="44"
+             style="background:transparent;">
+      </a>
+
+      <nav class="nav-desktop" aria-label="Menu principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#metodologia">Metodologia</a>
+        <a href="#nucleo">Núcleo Artístico</a>
+        <a href="#galeria">Quem Somos</a>
+        <a href="#ecoar">ECOAR</a>
+        <a href="#videos">Vídeos</a>
+        <a href="https://wa.me/5579991538303?text=Olá%20Amelhinha%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20Combo%20das%20Estrelas!"
+           class="nav-cta"
+           target="_blank"
+           rel="noopener noreferrer"
+           id="nav-cta-btn">
+          Fale Conosco
+        </a>
+      </nav>
+
+      <button class="hamburger" id="hamburger-btn" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="nav-overlay" id="nav-overlay" role="presentation"></div>
+
+  <nav class="nav-mobile" id="nav-mobile" aria-label="Menu mobile">
+    <a href="#sobre">Sobre</a>
+    <a href="#metodologia">Metodologia</a>
+    <a href="#nucleo">Núcleo Artístico</a>
+    <a href="#galeria">Quem Somos</a>
+    <a href="#ecoar">ECOAR</a>
+    <a href="#videos">Vídeos</a>
+    <a href="https://wa.me/5579991538303?text=Olá%20Amelhinha%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20Combo%20das%20Estrelas!"
+       class="btn-gold nav-cta"
+       target="_blank"
+       rel="noopener noreferrer">
+      Fale Conosco
+    </a>
+  </nav>
+
+
+  <main>
+
+    <!-- ════════════════════════════════════════════════════════
+         SEÇÃO 1: HERO
+         bg-hero.jpg como fundo correto
+         ════════════════════════════════════════════════════════ -->
+    <section class="hero-section" id="home" aria-label="Apresentação principal">
+
+      <div class="hero-bg" role="img" aria-label="Background Combo das Estrelas"></div>
+      <canvas id="hero-particles" aria-hidden="true"></canvas>
+
+      <!-- Overlay para legibilidade -->
+      <div style="position:absolute;inset:0;background:linear-gradient(to right, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.1) 100%);z-index:1;pointer-events:none;"></div>
+
+      <div class="container" style="position:relative;z-index:3;">
+        <div class="hero-content">
+
+          <!-- Supertítulo discreto -->
+          <p class="hero-logo-name reveal-up" aria-label="Combo das Estrelas">
+            ✦ Combo das Estrelas ✦
+          </p>
+
+          <!-- DESTAQUE: A 1ª da América Latina — com shimmer/efeito ouro -->
+          <div class="hero-destaque reveal-up reveal-delay-1" aria-label="A primeira da América Latina">
+            <span class="hero-destaque-line">A 1ª da</span>
+            <span class="hero-destaque-line">América Latina</span>
+          </div>
+
+          <p class="hero-subtitle reveal-up reveal-delay-2">
+            A primeira empresa da América Latina<br>
+            especializada em eventos escolares.
+          </p>
+
+          <p class="hero-text reveal-up reveal-delay-3">
+            Transformamos sonhos em experiências inesquecíveis —<br>
+            com excelência, arte e emoção do início ao fim.
+          </p>
+
+          <div class="hero-ctas reveal-up reveal-delay-4">
+            <a href="#sobre" class="btn-gold" id="hero-cta-saibamais">
+              Conheça Nossa História
+            </a>
+            <a href="https://wa.me/5579991538303?text=Olá%20Amelhinha%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20Combo%20das%20Estrelas!"
+               class="btn-gold-outline"
+               target="_blank"
+               rel="noopener noreferrer"
+               data-wa-context="hero"
+               id="hero-cta-whatsapp">
+              Fale Conosco
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logo redonda flutuante à direita -->
+      <div class="hero-logo-float float-rotate-anim" aria-hidden="true">
+        <img src="assets/Logo-Redonda-amelhinha.png"
+             alt=""
+             loading="eager"
+             width="260" height="260"
+             style="background:transparent;">
+      </div>
+
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <span>Role para baixo</span>
+        <span class="scroll-arrow">↓</span>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         SEÇÃO 2: SOBRE — EXPERTISE & MULTI-SERVIÇOS
+         Fundo: linhas douradas animadas (js/lines-bg.js)
+         ════════════════════════════════════════════════════════ -->
+    <section class="sobre-section section-pad" id="sobre" aria-label="Sobre a Combo das Estrelas"
+             style="position:relative; overflow:hidden; isolation:isolate;">
+
+      <div class="container" style="position:relative;z-index:2;">
+
+        <p class="section-label reveal-up">Quem Somos</p>
+
+        <h2 class="sobre-title reveal-up reveal-delay-1">
+          Especialistas em Escolas.
+          <em>Experts em Tudo.</em>
+        </h2>
+
+        <p class="sobre-description reveal-up reveal-delay-2">
+          Apesar de sermos a 1ª empresa especializada em eventos escolares da América Latina,
+          criamos, organizamos e realizamos <strong style="color:var(--gold-primary)">todos os
+          tipos de evento</strong> — da concepção à execução perfeita, com cerimonial grandioso,
+          apresentações memoráveis e um nível de entrega que transforma cada ocasião em arte.
+        </p>
+
+        <div class="services-grid">
+          <div class="card-gold reveal-up reveal-delay-1" id="service-escolar">
+            <span class="card-icon">🎓</span>
+            <h3>Eventos Escolares</h3>
+            <p>Formaturas, colações de grau, festas juninas, olimpíadas, mostras culturais e celebrações que marcam gerações.</p>
+          </div>
+          <div class="card-gold reveal-up reveal-delay-2" id="service-social">
+            <span class="card-icon">🎉</span>
+            <h3>Eventos Sociais</h3>
+            <p>Casamentos, aniversários, debutantes e celebrações com elegância e requinte únicos.</p>
+          </div>
+          <div class="card-gold reveal-up reveal-delay-3" id="service-corporativo">
+            <span class="card-icon">💼</span>
+            <h3>Eventos Corporativos</h3>
+            <p>Conferências, lançamentos de produto, team buildings e convenções de alto impacto.</p>
+          </div>
+          <div class="card-gold reveal-up reveal-delay-4" id="service-arte">
+            <span class="card-icon">🎭</span>
+            <h3>Arte &amp; Cultura</h3>
+            <p>Espetáculos artísticos, festivais culturais e apresentações que emocionam e transformam.</p>
+          </div>
+          <div class="card-gold reveal-up reveal-delay-5" id="service-religioso">
+            <span class="card-icon">⛪</span>
+            <h3>Eventos Religiosos</h3>
+            <p>Celebrações espirituais com organização, respeito e cuidado em cada detalhe.</p>
+          </div>
+          <div class="card-gold reveal-up reveal-delay-6" id="service-completo">
+            <span class="card-icon">✨</span>
+            <h3>Solução Completa</h3>
+            <p>Da idealização à execução: cerimonial, decoração, som, iluminação e apresentação artística.</p>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:3rem;" class="reveal-up">
+          <a href="https://wa.me/5579991538303?text=Amelhinha%2C%20quero%20saber%20como%20a%20Combo%20pode%20transformar%20os%20eventos%20da%20minha%20escola!"
+             class="btn-gold"
+             target="_blank" rel="noopener noreferrer"
+             data-wa-context="sobre"
+             id="sobre-cta-btn">
+            Quero Minha Escola Surpreendida
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         SEÇÃO 3: METODOLOGIA COMBO DAS ESTRELAS
+         Conteúdo fiel ao Portfolio_Amelhinha_Sa_2026.pdf
+         ════════════════════════════════════════════════════════ -->
+    <section class="metodologia-section" id="metodologia" aria-label="Metodologia Combo das Estrelas">
+
+      <div class="glitter-container" aria-hidden="true"></div>
+
+      <div class="container" style="position:relative;z-index:2;">
+        <div class="metodologia-content">
+
+          <p class="section-label reveal-up">Metodologia</p>
+
+          <h2 class="metodologia-title reveal-up reveal-delay-1">
+            Metodologia Inovadora:<br>
+            <span class="text-gold-gradient">Combo das Estrelas</span>
+          </h2>
+
+          <div class="divider-gold-left reveal-up reveal-delay-2"></div>
+
+          <!-- Conteúdo fiel ao PDF Portfolio_Amelhinha_Sa_2026 -->
+          <p class="metodologia-bio reveal-up reveal-delay-3">
+            <strong style="color:var(--gold-primary)">✦ Metodologia Combo das Estrelas™:</strong>
+          </p>
+
+          <p class="metodologia-bio reveal-up reveal-delay-3">
+            A Metodologia Combo das Estrelas™ é um trunfo acadêmico que reflete a capacidade de
+            Amelhinha Sá em criar conhecimento e sistematizar práticas artísticas. Desenvolvida
+            para crianças e adultos, integra <strong>teatro, dança e musicalização</strong> de
+            forma terapêutica e inclusiva.
+          </p>
+
+          <p class="metodologia-bio reveal-up reveal-delay-4">
+            Esta metodologia promove a <strong style="color:var(--gold-bright)">formação de
+            plateia</strong> desde a infância e a <strong style="color:var(--gold-bright)">democratização
+            do acesso à arte</strong>, utilizando uma abordagem lúdica que potencializa talentos
+            e fomenta a autoexpressão. É uma <strong style="color:var(--gold-bright)">propriedade
+            intelectual</strong> que demonstra a capacidade da proponente em sistematizar saberes,
+            transformando a prática artística em um modelo replicável de alto valor acadêmico.
+          </p>
+
+          <!-- Foto campeãs — sem card, legenda abaixo -->
+          <div class="conquista-foto reveal-scale reveal-delay-3">
+            <img src="assets/foto-campeas.png"
+                 alt="Campeãs do Galeria da Dança — alunos da Combo das Estrelas celebrando"
+                 loading="lazy"
+                 width="480">
+          </div>
+
+          <p class="conquista-legenda reveal-up reveal-delay-4">
+            🏆 Campeãs do Galeria da Dança · Aracaju-SE
+          </p>
+
+          <div class="reveal-up reveal-delay-5" style="margin-top:2rem;">
+            <a href="https://wa.me/5579991538303?text=Amelhinha%2C%20quero%20conversar%20sobre%20implementar%20a%20sua%20Metodologia%20na%20minha%20escola!"
+               class="btn-gold"
+               target="_blank" rel="noopener noreferrer"
+               data-wa-context="metodologia"
+               id="metodologia-cta-btn">
+              Quero a Metodologia na Minha Escola
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Amelhinha flutuante lateral (roupa preta) -->
+      <div class="amelhinha-float float-gentle-anim" aria-hidden="true">
+        <img src="assets/Amelhinha-SF.png"
+             alt=""
+             loading="lazy"
+             style="background:transparent;">
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         SEÇÃO 4: NÚCLEO ARTÍSTICO
+         (Vem ANTES do Quem Somos conforme reordenação)
+         ════════════════════════════════════════════════════════ -->
+    <section class="nucleo-section" id="nucleo" aria-label="Núcleo Artístico Combo das Estrelas"
+             style="position:relative;overflow:hidden;isolation:isolate;">
+
+      <div class="container" style="position:relative;z-index:2;">
+
+        <p class="section-label reveal-up">Arte &amp; Educação</p>
+
+        <div class="nucleo-grid">
+          <div class="nucleo-content">
+            <h2 class="title-section reveal-up reveal-delay-1" style="margin-bottom:1.5rem;">
+              Núcleo Artístico<br>
+              <span class="text-gold-gradient">Combo das Estrelas</span>
+            </h2>
+
+            <div class="divider-gold-left reveal-left reveal-delay-2"></div>
+
+            <!-- Conteúdo fiel à proposta do PDF Nucleo-Artistico -->
+            <p class="nucleo-description reveal-up reveal-delay-2">
+              O Núcleo Artístico Combo das Estrelas é um projeto de inserção da arte nas escolas,
+              com aulas regulares ministradas por artistas e professores especializados.
+              É um espaço de descoberta, crescimento e expressão — onde cada aluno encontra
+              sua linguagem artística e desenvolve habilidades para a vida.
+            </p>
+
+            <p class="nucleo-description reveal-up reveal-delay-3">
+              Por meio de uma proposta pedagógica inovadora, o Núcleo leva às instituições parceiras
+              um programa completo de formação artística que transforma o ambiente escolar e eleva
+              a qualidade das apresentações e eventos da escola.
+            </p>
+
+            <!-- Disciplinas: conforme proposta real do Núcleo -->
+            <div class="disciplines-grid reveal-up reveal-delay-3">
+              <div class="discipline-card" id="disc-danca">
+                <span class="disc-icon">💃</span>
+                <h4>Dança</h4>
+                <p>Ballet, dança contemporânea, jazz e danças folclóricas brasileiras.</p>
+              </div>
+              <div class="discipline-card" id="disc-teatro">
+                <span class="disc-icon">🎭</span>
+                <h4>Teatro</h4>
+                <p>Expressão corporal, interpretação e produção de peças teatrais.</p>
+              </div>
+              <div class="discipline-card" id="disc-musica">
+                <span class="disc-icon">🎵</span>
+                <h4>Musicalização</h4>
+                <p>Educação musical, percussão e apreciação artística desde a infância.</p>
+              </div>
+              <div class="discipline-card" id="disc-eventos">
+                <span class="disc-icon">🌟</span>
+                <h4>Produção de Eventos</h4>
+                <p>Condução e produção dos eventos escolares com excelência artística.</p>
+              </div>
+            </div>
+
+            <div class="reveal-up reveal-delay-4">
+              <a href="https://wa.me/5579991538303?text=Amelhinha%2C%20quero%20uma%20reuni%C3%A3o%20para%20inserir%20o%20N%C3%BAcleo%20Art%C3%ADstico%20na%20minha%20Escola!"
+                 class="btn-gold"
+                 target="_blank" rel="noopener noreferrer"
+                 data-wa-context="nucleo"
+                 id="nucleo-cta-btn">
+                Quero o Núcleo na Minha Escola
+              </a>
+            </div>
+          </div>
+
+          <!-- Imagens dos fundadores -->
+          <div class="reveal-right" style="display:flex;flex-direction:column;gap:1rem;">
+            <img src="assets/galeria/fundadores-01.png"
+                 alt="Fundadores da Combo das Estrelas"
+                 loading="lazy"
+                 style="border-radius:16px;border:1px solid rgba(212,175,55,0.15);width:100%;height:auto;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+              <img src="assets/galeria/fundadores-02-amelhinha.png"
+                   alt="Amelhinha Sá"
+                   loading="lazy"
+                   style="border-radius:12px;border:1px solid rgba(212,175,55,0.1);width:100%;height:auto;">
+              <img src="assets/galeria/fundadores-04-junior.png"
+                   alt="Júnior — Co-fundador"
+                   loading="lazy"
+                   style="border-radius:12px;border:1px solid rgba(212,175,55,0.1);width:100%;height:auto;">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         SEÇÃO 5: QUEM SOMOS — GALERIA / CARROSSEL 4:5
+         (Vem DEPOIS do Núcleo Artístico)
+         ════════════════════════════════════════════════════════ -->
+    <section class="galeria-section" id="galeria" aria-label="Galeria de fotos">
+      <div class="container">
+
+        <p class="section-label reveal-up">Nossa Galeria</p>
+        <h2 class="title-section reveal-up reveal-delay-1" style="margin-bottom:0.75rem;">
+          <span class="text-gold-gradient">Quem</span> Somos
+        </h2>
+        <p class="body-text text-muted reveal-up reveal-delay-2" style="margin-bottom:2.5rem;">
+          Conheça a história, os bastidores e os momentos que definem a Combo das Estrelas.
+        </p>
+
+        <!-- Carrossel: proporção 4:5, 1 imagem por vez -->
+        <div style="max-width:540px;margin:0 auto;">
+          <div class="carousel-wrapper reveal-scale">
+            <div class="carousel-track" id="carousel-track" role="region" aria-label="Carrossel de fotos">
+
+              <div class="carousel-slide" role="group" aria-label="Slide 1 de 10">
+                <img src="assets/galeria/carrossel-01.png"
+                     alt="Combo das Estrelas - Foto 1" width="1080" height="1350" loading="eager">
+              </div>
+              <div class="carousel-slide" role="group" aria-label="Slide 2 de 10">
+                <img src="assets/galeria/carrossel-02.png"
+                     alt="Combo das Estrelas - Foto 2" width="1080" height="1350" loading="lazy">
+              </div>
+              <div class="carousel-slide" role="group" aria-label="Slide 3 de 10">
+                <img src="assets/galeria/carrossel-03.png"
+                     alt="Combo das Estrelas - Foto 3" width="1080" height="1350" loading="lazy">
+              </div>
+              <div class="carousel-slide" role="group" aria-label="Slide 4 de 10">
+                <img src="assets/galeria/carrossel-04.png"
+                     alt="Combo das Estrelas - Foto 4" width="1080" height="1350" loading="lazy">
+              </div>
+              <div class="carousel-slide" role="group" aria-label="Slide 5 de 10">
+                <img src="assets/galeria/carrossel-05.png"
+                     alt="Combo das Estrelas - Foto 5" width="1080" height="1350" loading="lazy">
+              </div>
+              <div class="carousel-slide" role="group" aria-label="Slide 6 de 10">
+                <img src="assets/galeria/carrossel-06.png"
+                     alt="Combo das Estrelas - Foto 6" width="1080" height="1350" loading="lazy">
+              </div>
+              <div class="carousel-slide" role="group" aria-label="Slide 7 de 10">
+                <img src="assets/galeria/carrossel-07.png"
+                     alt="Combo das Estrelas - Foto 7" width="1080" height="1350" loading="lazy">
+              </div>
+              <div class="carousel-slide" role="group" aria-label="Slide 8 de 10">
+                <img src="assets/galeria/carrossel-08.png"
+                     alt="Combo das Estrelas - Foto 8" width="1080" height="1350" loading="lazy">
+              </div>
+              <div class="carousel-slide" role="group" aria-label="Slide 9 de 10">
+                <img src="assets/galeria/carrossel-09.png"
+                     alt="Combo das Estrelas - Foto 9" width="1080" height="1350" loading="lazy">
+              </div>
+              <div class="carousel-slide" role="group" aria-label="Slide 10 de 10">
+                <img src="assets/galeria/carrossel-10.png"
+                     alt="Combo das Estrelas - Foto 10" width="1080" height="1350" loading="lazy">
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-controls reveal-up reveal-delay-2">
+            <button class="carousel-btn carousel-btn-prev" id="carousel-prev" aria-label="Slide anterior">&#8592;</button>
+            <div class="carousel-dots" id="carousel-dots" role="list" aria-label="Navegação do carrossel"></div>
+            <button class="carousel-btn carousel-btn-next" id="carousel-next" aria-label="Próximo slide">&#8594;</button>
+          </div>
+        </div>
+
+        <!-- Grade Trio abaixo -->
+        <div class="trio-grid reveal-up reveal-delay-3" style="margin-top:3rem;max-width:900px;margin-left:auto;margin-right:auto;">
+          <img src="assets/galeria/trio-01.png"
+               alt="Combo das Estrelas" loading="lazy" width="400" height="500">
+          <img src="assets/galeria/trio-02.png"
+               alt="Combo das Estrelas" loading="lazy" width="400" height="500">
+          <img src="assets/galeria/trio-03.png"
+               alt="Combo das Estrelas" loading="lazy" width="400" height="500">
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         SEÇÃO 6: PROJETO ECOAR
+         Background: gradiente preto→roxo (sem quebra brusca)
+         ════════════════════════════════════════════════════════ -->
+    <section class="ecoar-section section-ecoar-zone" id="ecoar" aria-label="Projeto Ecoar">
+
+      <canvas id="ecoar-waves" aria-hidden="true"></canvas>
+
+      <div class="container" style="position:relative;z-index:2;">
+
+        <div class="ecoar-header">
+          <!-- Wrapper de reveal separado do logo para não suprimir a animação -->
+          <div class="reveal-scale" style="display:flex;justify-content:center;">
+            <div class="ecoar-logo-wrapper" style="position:relative;display:flex;justify-content:center;">
+              <!-- Halo de luz laranja/âmbar pulsando atrás do logo -->
+              <div aria-hidden="true" style="
+                position: absolute;
+                top: 50%; left: 50%;
+                transform: translate(-50%, -50%);
+                width: 380px; height: 380px;
+                border-radius: 50%;
+                background: radial-gradient(circle, rgba(255,107,0,0.40) 0%, rgba(255,140,0,0.22) 40%, transparent 70%);
+                animation: ecoar-pulse-halo 2.5s ease-in-out infinite;
+                pointer-events: none;
+                z-index: 0;
+              "></div>
+              <img src="assets/Logo.png"
+                   alt="Projeto Ecoar"
+                   class="ecoar-logo"
+                   width="340"
+                   style="background:transparent;position:relative;z-index:1;">
+            </div>
+          </div>
+
+          <span class="badge-ecoar reveal-up" style="margin-bottom:1rem;display:inline-block;">
+            Mentoria Nacional de Impacto
+          </span>
+
+          <h2 class="ecoar-tagline reveal-up reveal-delay-1">
+            "A Arte que Transforma.<br>
+            O Eco que Multiplica."
+          </h2>
+
+          <p class="ecoar-description reveal-up reveal-delay-2">
+            O Projeto ECOAR é uma mentoria transformadora para mulheres artistas de todo o Brasil —
+            um espaço de descoberta, crescimento e multiplicação de talentos. Sem fronteiras geográficas,
+            sem limites de potencial. Uma arte que ecoa por todo o país.
+          </p>
+        </div>
+
+        <div class="ecoar-body">
+
+          <!-- Amelhinha roupa bege — lado esquerdo -->
+          <div class="ecoar-amelhinha float-gentle-anim reveal-left">
+            <img src="assets/Amelhinha-SF2.png"
+                 alt="Amelhinha Sá — Fundadora do Projeto Ecoar"
+                 loading="lazy"
+                 style="background:transparent;">
+          </div>
+
+          <div class="ecoar-mockups reveal-right reveal-delay-2">
+
+            <div class="mockup-card" id="ecoar-app-card">
+              <img src="assets/app.png" alt="Plataforma digital do Projeto Ecoar"
+                   loading="lazy" width="500">
+            </div>
+            <div class="mockup-card" id="ecoar-livro-card">
+              <img src="assets/livro.png" alt="Livro da Metodologia Ecoar"
+                   loading="lazy" width="500">
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:0.5rem;">
+              <div class="card-ecoar reveal-up reveal-delay-3" id="ecoar-feat-1">
+                <span style="font-size:1.8rem;display:block;margin-bottom:0.5rem;">🌟</span>
+                <h4 style="font-family:'Playfair Display',serif;color:var(--ecoar-amber);font-size:0.95rem;margin-bottom:0.3rem;">Mentoria Individual</h4>
+                <p style="font-size:0.82rem;color:rgba(232,224,208,0.6);">Acompanhamento personalizado de cada mentorada</p>
+              </div>
+              <div class="card-ecoar reveal-up reveal-delay-4" id="ecoar-feat-2">
+                <span style="font-size:1.8rem;display:block;margin-bottom:0.5rem;">🇧🇷</span>
+                <h4 style="font-family:'Playfair Display',serif;color:var(--ecoar-amber);font-size:0.95rem;margin-bottom:0.3rem;">Brasil Inteiro</h4>
+                <p style="font-size:0.82rem;color:rgba(232,224,208,0.6);">Mentoria 100% online — sem limites geográficos</p>
+              </div>
+              <div class="card-ecoar reveal-up reveal-delay-5" id="ecoar-feat-3">
+                <span style="font-size:1.8rem;display:block;margin-bottom:0.5rem;">💜</span>
+                <h4 style="font-family:'Playfair Display',serif;color:var(--ecoar-amber);font-size:0.95rem;margin-bottom:0.3rem;">Comunidade</h4>
+                <p style="font-size:0.82rem;color:rgba(232,224,208,0.6);">Rede de mulheres artistas que se apoiam</p>
+              </div>
+              <div class="card-ecoar reveal-up reveal-delay-6" id="ecoar-feat-4">
+                <span style="font-size:1.8rem;display:block;margin-bottom:0.5rem;">📱</span>
+                <h4 style="font-family:'Playfair Display',serif;color:var(--ecoar-amber);font-size:0.95rem;margin-bottom:0.3rem;">Plataforma Digital</h4>
+                <p style="font-size:0.82rem;color:rgba(232,224,208,0.6);">Conteúdo exclusivo na palma da mão</p>
+              </div>
+            </div>
+
+            <div style="margin-top:2.5rem;" class="reveal-up reveal-delay-5">
+              <a href="https://wa.me/5579991538303?text=Amelhinha%2C%20quero%20saber%20mais%20sobre%20a%20mentor%C3%ADa%20ECOAR!"
+                 class="btn-ecoar"
+                 target="_blank" rel="noopener noreferrer"
+                 data-wa-context="ecoar"
+                 id="ecoar-cta-btn">
+                Quero Fazer Parte do ECOAR ✦
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         SEÇÃO 7: GALERIA DE VÍDEOS — com playlists reais
+         ════════════════════════════════════════════════════════ -->
+    <section class="videos-section" id="videos" aria-label="Galeria de vídeos"
+             style="background:var(--bg-absolute);padding:var(--section-padding);">
+      <div class="container">
+
+        <p class="section-label reveal-up">Nossa Vitrine</p>
+        <h2 class="title-section reveal-up reveal-delay-1" style="margin-bottom:0.75rem;">
+          <span class="text-gold-gradient">Veja</span> o que realizamos
+        </h2>
+        <p class="body-text text-muted reveal-up reveal-delay-2" style="margin-bottom:2.5rem;">
+          Cada evento é único. Cada apresentação é inesquecível.
+        </p>
+
+        <!-- Abas de categorias -->
+        <div class="video-tabs reveal-up reveal-delay-2" role="tablist" aria-label="Categorias de vídeos">
+          <button class="video-tab-btn active" data-category="depoimentos" role="tab" aria-selected="true" id="tab-depoimentos">
+            ⭐ Depoimentos
+          </button>
+          <button class="video-tab-btn" data-category="apresentacoes" role="tab" aria-selected="false" id="tab-apresentacoes">
+            Apresentações &amp; Eventos
+          </button>
+          <button class="video-tab-btn" data-category="campeas" role="tab" aria-selected="false" id="tab-campeas">
+            Apresentações Campeãs
+          </button>
+        </div>
+
+        <!-- DEPOIMENTOS — playlist primordial, exibida por padrão -->
+        <div class="video-category" data-category="depoimentos">
+          <p class="body-text text-muted" style="margin-bottom:1.5rem;">
+            Veja o que dizem as escolas, famílias e artistas que vivenciaram a experiência Combo das Estrelas:
+          </p>
+          <div class="playlist-embed reveal-scale">
+            <iframe
+              src="https://www.youtube.com/embed/omQn40je6Y4?list=PL1dyUdLjg_RCG6frgTP4uzYXvalHy6o3Y"
+              title="Depoimentos — Combo das Estrelas"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="eager">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- APRESENTAÇÕES E EVENTOS -->
+        <div class="video-category" data-category="apresentacoes" style="display:none;">
+          <p class="body-text text-muted" style="margin-bottom:1.5rem;">
+            Nossos eventos em ação — da concepção à execução, cada detalhe transformado em arte.
+          </p>
+          <div class="playlist-embed reveal-scale">
+            <iframe
+              src="https://www.youtube.com/embed/poVFU25tAmY?list=PL1dyUdLjg_RA7XDjSYOKIu73pL1eybwSb"
+              title="Apresentações e Eventos — Combo das Estrelas"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- APRESENTAÇÕES CAMPEÃS -->
+        <div class="video-category" data-category="campeas" style="display:none;">
+          <p class="body-text text-muted" style="margin-bottom:1.5rem;">
+            As apresentações que conquistaram prêmios e levaram a Combo das Estrelas ao mais alto nível.
+          </p>
+          <div class="playlist-embed reveal-scale">
+            <iframe
+              src="https://www.youtube.com/embed/LKtxEZYkIuQ?list=PL1dyUdLjg_RDkzQJlgVLxkFWM_4ZjbDab"
+              title="Apresentações Campeãs — Combo das Estrelas"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy">
+            </iframe>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:3rem;" class="reveal-up">
+          <a href="https://wa.me/5579991538303?text=Amelhinha%2C%20vi%20os%20v%C3%ADdeos%20e%20quero%20conversar%20sobre%20um%20evento!"
+             class="btn-gold-outline"
+             target="_blank" rel="noopener noreferrer"
+             data-wa-context="videos"
+             id="videos-cta-btn">
+            Vamos criar algo juntos?
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         SEÇÃO 8: CTA FINAL / CONTATO
+         ════════════════════════════════════════════════════════ -->
+    <section class="contato-section" id="contato" aria-label="Fale conosco">
+      <div class="container" style="position:relative;z-index:1;">
+
+        <span class="section-label reveal-up" style="justify-content:center;">Pronto para começar?</span>
+
+        <h2 class="contato-title reveal-up reveal-delay-1">
+          Vamos criar algo
+          <span class="text-gold-gradient">inesquecível</span><br>
+          juntos?
+        </h2>
+
+        <p class="contato-text reveal-up reveal-delay-2">
+          Entre em contato com a Amelhinha e descubra como a Combo das Estrelas pode
+          transformar o próximo evento da sua escola, empresa ou família.
+        </p>
+
+        <div class="reveal-up reveal-delay-3"
+             style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a href="https://wa.me/5579991538303?text=Olá%20Amelhinha!%20Vi%20o%20site%20e%20quero%20conhecer%20melhor%20a%20Combo%20das%20Estrelas."
+             class="btn-gold"
+             target="_blank" rel="noopener noreferrer"
+             data-wa-context="contato"
+             id="contato-cta-btn"
+             style="font-size:1rem;padding:1.2rem 3rem;">
+            💬 Fale Com a Amelhinha Agora
+          </a>
+        </div>
+
+        <div class="star-divider reveal-up reveal-delay-4" style="max-width:400px;margin:3rem auto 0;">★</div>
+
+        <p class="caption-text text-muted reveal-up reveal-delay-5"
+           style="text-align:center;margin-top:1rem;">
+          📞 +55 79 9 9153-8303 · ✉️ combodasestrelas@gmail.com
+        </p>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       RODAPÉ
+       ════════════════════════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <img src="assets/Logo-combo-horizontal.png"
+               alt="Combo das Estrelas"
+               width="160" height="40"
+               loading="lazy"
+               style="background:transparent;">
+          <p>A primeira empresa da América Latina<br>especializada em eventos escolares.</p>
+          <p>combodasestrelas@gmail.com</p>
+          <p>+55 79 9 9153-8303</p>
+          <p class="cnpj">CNPJ: 59.525.439/0001-80</p>
+        </div>
+
+        <div class="footer-nav">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#home">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#metodologia">Metodologia</a></li>
+            <li><a href="#nucleo">Núcleo Artístico</a></li>
+            <li><a href="#galeria">Quem Somos</a></li>
+            <li><a href="#ecoar">ECOAR</a></li>
+            <li><a href="#videos">Vídeos</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4>Contato</h4>
+          <p><a href="https://wa.me/5579991538303" target="_blank" rel="noopener noreferrer">📱 WhatsApp</a></p>
+          <p><a href="mailto:combodasestrelas@gmail.com">✉️ combodasestrelas@gmail.com</a></p>
+          <p>www.combodasestrelas.com.br</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          © 2026 Combo das Estrelas Ltda · CNPJ 59.525.439/0001-80 · Todos os direitos reservados.
+        </p>
+        <a href="https://www.cranios.pro/"
+           target="_blank" rel="noopener noreferrer"
+           class="footer-cranios"
+           aria-label="Desenvolvido pela Crânios">
+          <img src="assets/logo-cranios-butom.png"
+               alt="Crânios"
+               width="auto" height="28"
+               loading="lazy">
+          <div class="footer-cranios-text">
+            Crânios<span>Soluções Inteligentes com IA</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- WhatsApp flutuante -->
+  <a id="whatsapp-float"
+     href="https://wa.me/5579991538303?text=Olá%20Amelhinha%2C%20gostaria%20de%20saber%20mais!"
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Falar com Amelhinha no WhatsApp">
+    <span class="wp-pulse-ring" aria-hidden="true"></span>
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+      <path d="M16 0C7.163 0 0 7.163 0 16c0 2.914.79 5.645 2.17 7.988L0 32l8.183-2.144A15.946 15.946 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.29 13.29 0 01-6.937-1.948l-.497-.295-5.157 1.353 1.378-5.022-.321-.515A13.267 13.267 0 012.667 16C2.667 8.637 8.637 2.667 16 2.667S29.333 8.637 29.333 16 23.363 29.333 16 29.333zm7.26-9.926c-.397-.2-2.352-1.16-2.716-1.293-.364-.133-.628-.2-.892.2-.266.398-1.03 1.293-1.264 1.56-.232.266-.464.3-.861.1-.398-.2-1.68-.62-3.2-1.975-1.183-1.055-1.981-2.358-2.213-2.756-.232-.397-.025-.61.175-.808.18-.178.398-.464.597-.695.2-.232.265-.398.397-.664.133-.265.067-.497-.033-.696-.1-.2-.893-2.148-1.224-2.943-.322-.772-.648-.667-.893-.68-.23-.012-.498-.015-.762-.015-.264 0-.694.1-.1058.497-.364.398-1.39 1.357-1.39 3.31 0 1.954 1.423 3.84 1.622 4.106.2.265 2.8 4.272 6.782 5.99.948.41 1.688.655 2.265.838.951.303 1.818.26 2.502.158.763-.114 2.352-.96 2.685-1.888.332-.928.332-1.723.232-1.888-.1-.167-.364-.267-.762-.464z"/>
+    </svg>
+  </a>
+
+  <!-- Scroll to top -->
+  <button id="scroll-top" aria-label="Voltar ao topo">↑</button>
+
+  <!-- Scripts -->
+  <script src="js/main.js"      defer></script>
+  <script src="js/particles.js" defer></script>
+  <script src="js/glitter.js"   defer></script>
+  <script src="js/waves.js"     defer></script>
+  <script src="js/lines-bg.js"  defer></script>
+  <script src="js/carousel.js"  defer></script>
+  <script src="js/whatsapp.js"  defer></script>
+
+  <!-- Tabs de vídeo inline (sem dependência de carousel.js para as tabs) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var tabs = document.querySelectorAll('.video-tab-btn');
+      var cats = document.querySelectorAll('.video-category');
+      tabs.forEach(function(tab) {
+        tab.addEventListener('click', function() {
+          var target = tab.dataset.category;
+          tabs.forEach(function(t) { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+          tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+          cats.forEach(function(c) { c.style.display = c.dataset.category === target ? 'block' : 'none'; });
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
