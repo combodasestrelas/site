@@ -35,6 +35,15 @@
     gap: 2rem;
   }
 
+  /* Fix desalinhamento à direita (Núcleo/Arte & Educação + Ecoar):
+     itens de grid têm min-width:auto por padrão e não encolhem abaixo
+     do conteúdo mínimo, o que empurrava o bloco para fora da tela.
+     min-width:0 permite que a coluna acompanhe a largura do celular. */
+  .nucleo-grid > *,
+  .ecoar-body > * {
+    min-width: 0;
+  }
+
   .ecoar-amelhinha {
     min-height: 300px;
   }
@@ -56,6 +65,18 @@
    MOBILE — sm/xs: ≤ 768px
    ══════════════════════════════════════════════════════════════ */
 @media (max-width: 768px) {
+
+  /* ─ Botões: permitir quebra de linha no mobile ─
+     Sem isso, o white-space:nowrap fazia o texto de botões longos
+     (ex.: "Quero Minha Escola Surpreendida", "Quero a Metodologia
+     na Minha Escola") estourar o limite do botão. */
+  .btn-gold,
+  .btn-gold-outline,
+  .btn-ecoar {
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+  }
 
   /* ─ Header ─ */
   .nav-desktop { display: none; }
